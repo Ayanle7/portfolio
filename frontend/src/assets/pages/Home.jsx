@@ -1,0 +1,39 @@
+import { ThemeToggle } from "../components/ThemeToggle";
+import { StarBackground } from "../components/StarBackground"
+
+export const Home = () =>{
+    return <div className="min-h-screen bg-bckground text-foreground overflow-x-hidden">
+
+        {/* Theme Toggle */}
+
+            <ThemeToggle> </ThemeToggle>
+
+
+
+        {/* Background Effects*/}
+
+        <StarBackground />
+
+
+      
+
+
+
+        {/* Navbar */}
+
+
+
+
+        {/* Main Content */}
+
+
+
+
+
+        {/* Footer */}
+
+
+
+
+    </div>;
+}
