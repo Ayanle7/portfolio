@@ -4,6 +4,7 @@ import { Navbar } from "../components/Navbar";
 import { HereSection } from "../components/lib/HereSection";
 import { AboutSection } from "../components/lib/AboutSection";
 import { SkillsSection } from "../components/lib/SkillsSection";
+import { ProjectsSection } from "../components/lib/ProjectsSection";
 
 export const Home = () =>{
     return <div className="min-h-screen bg-bckground text-foreground overflow-x-hidden">
@@ -30,6 +31,7 @@ export const Home = () =>{
             <HereSection />
             <AboutSection />
             <SkillsSection/>
+            <ProjectsSection/>
         </main>
 
 
