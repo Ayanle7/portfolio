@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom"
-import { Home } from "./assets/pages/home"
+import { Home } from "./assets/pages/Home"
 import { NotFound } from "./assets/pages/NotFound"
 
 
