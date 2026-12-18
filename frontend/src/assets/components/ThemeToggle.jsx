@@ -1,47 +1,51 @@
-import { useEffect, useState } from "react"
-import { Sun, Moon} from "lucide-react"
-import { cn } from "./lib/utils";
 
+import { useEffect, useState } from "react"
+import { Sun, Moon } from "lucide-react"
+import { cn } from "./lib/utils"
 
 export const ThemeToggle = () => {
-    const [isDarkMode, setIsDarkMode] = useState(false);
+    const [isDarkMode, setIsDarkMode] = useState(true)
+
     useEffect(() => {
-        const StoredTheme = localStorage.getItem("theme")
-        if (StoredTheme == "dark") {
-            setIsDarkMode(true)
+        const storedTheme = localStorage.getItem("theme")
+        const theme = storedTheme || "dark"
+
+        if (theme === "dark") {
             document.documentElement.classList.add("dark")
-        }
-        
-        else {
-            localStorage.setItem("theme", "light");
+            setIsDarkMode(true)
+        } else {
+            document.documentElement.classList.remove("dark")
             setIsDarkMode(false)
         }
-    })
+
+        localStorage.setItem("theme", theme)
+    }, [])
 
     const toggleTheme = () => {
         if (isDarkMode) {
-            document.documentElement.classList.remove("dark");
-            localStorage.setItem("theme", "light");
+            document.documentElement.classList.remove("dark")
+            localStorage.setItem("theme", "light")
             setIsDarkMode(false)
-        }
-
-        else {
-            document.documentElement.classList.add("dark");
-            localStorage.setItem("theme", "dark");
+        } else {
+            document.documentElement.classList.add("dark")
+            localStorage.setItem("theme", "dark")
             setIsDarkMode(true)
         }
-
-
     }
-    return <button onClick={toggleTheme} 
-    className={cn(
-        "fixed max-sm:hidden top-5 right-5 z-50 p-2 rounded-full transition-colors duration-300",
-        "focus: outlin-hidden")}> 
-    
-  
 
-    {isDarkMode ? ( <Sun className="h-6 w-6 text-yellow-300"/>
-        
-     ): ( 
-     <Moon className="h-6 w-6 text-blue-900"/>)} </button>;
+    return (
+        <button
+            onClick={toggleTheme}
+            className={cn(
+                "p-2 rounded-full transition-colors duration-300",
+                "focus:outline-hidden"
+            )}
+        >
+            {isDarkMode ? (
+                <Sun className="h-6 w-6 text-yellow-300" />
+            ) : (
+                <Moon className="h-6 w-6 text-blue-900" />
+            )}
+        </button>
+    )
 }

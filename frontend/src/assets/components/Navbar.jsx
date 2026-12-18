@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { cn } from "./lib/utils"
 import { Menu, X } from "lucide-react";
-
+import { ThemeToggle } from "./ThemeToggle";
 
 const navItems = [
     {name: "Home", href: "#hero"},
@@ -29,13 +29,13 @@ export const Navbar = ()  => {
     return (
         <nav className={cn(
             "fixed w-full z-40 transition-all duration-300", 
-            isScrolled ? "py-3 bg-background/80 backdrop-blur-md shadow-xs" :"py-5"
+            isScrolled ? "py-3 bg-background shadow-md" :"py-5 bg-transparent"
         
             )}
         >
             <div className="container flex items-center justify-between">
 
-                <a className="text-xl font-bold text-primary flex items-center" href="#Hero">
+                <a className="text-xl font-bold text-primary flex items-center" href="#hero">
                     <span className="relative z-10">
                         <span className="text-glow text-foreground"> Ayanle </span> {" "}
                         Portfolio
@@ -55,17 +55,17 @@ export const Navbar = ()  => {
 
                     
                 { /* mobile nav */}
+                <div className="flex items-center gap-3">
+                    <ThemeToggle />
 
-                <button
-                    onClick={() => setisMenuOpen((prev) => !prev)}
-                    className="md:hidden p-2 text-foreground z-50"
-                    aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
+                    <button
+                        onClick={() => setisMenuOpen((prev) => !prev)}
+                        className="md:hidden p-2 text-foreground z-50"
+                        aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
                     >
-                         
-                    {isMenuOpen ? <X size={24} /> : <Menu size={24} />}{" "}
-                    
-
-                </button>
+                        {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                    </button>
+                </div>
 
                 <div className={cn(
                     "fixed inset-0 bg-background/95 backdrop-blur-md z-40 flex flex-col items-center justify-center",
