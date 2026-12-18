@@ -195,7 +195,7 @@ export const ProjectsSection = () => {
             rel="noopener noreferrer"
             href="https://github.com/ayanle7"
           >
-            Check My Github <ArrowRight size={16} />
+            Check out my Github <ArrowRight size={16} />
           </a>
         </div>
       </div>
